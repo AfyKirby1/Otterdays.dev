@@ -21,6 +21,7 @@ const socials = [
 
 // === DOM Ready ===
 document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
   renderProjects();
   renderSkills();
   renderSocials();
@@ -100,7 +101,7 @@ function updateActiveLink() {
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
   let current = '';
-  
+
   sections.forEach(section => {
     const top = section.offsetTop - 100;
     if (window.scrollY >= top) current = section.getAttribute('id');
@@ -167,9 +168,43 @@ function animateNumber(el, target) {
 
 // === Smooth scroll for anchor links ===
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
+  anchor.addEventListener('click', function (e) {
     e.preventDefault();
     const target = document.querySelector(this.getAttribute('href'));
     if (target) target.scrollIntoView({ behavior: 'smooth' });
   });
 });
+
+// === Theme Toggle ===
+function initTheme() {
+  const themeToggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+
+  // Check for saved theme preference or system preference
+  const savedTheme = localStorage.getItem('theme');
+  const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  // Apply saved theme or default to dark
+  if (savedTheme) {
+    html.setAttribute('data-theme', savedTheme);
+  } else {
+    // Default to dark mode as specified
+    html.setAttribute('data-theme', 'dark');
+  }
+
+  // Toggle theme on button click
+  themeToggle?.addEventListener('click', () => {
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+    html.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+  });
+
+  // Listen for system preference changes
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) {
+      html.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+    }
+  });
+}
