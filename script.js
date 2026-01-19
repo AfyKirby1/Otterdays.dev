@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNav();
   initScrollAnimations();
   animateStats();
+  initESTClock();
 });
 
 // === Render Functions ===
@@ -207,4 +208,27 @@ function initTheme() {
       html.setAttribute('data-theme', e.matches ? 'dark' : 'light');
     }
   });
+}
+
+// === EST Clock ===
+function initESTClock() {
+  const clockElement = document.getElementById('estClock');
+  if (!clockElement) return;
+
+  function updateClock() {
+    const now = new Date();
+    const options = {
+      timeZone: 'America/New_York',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    };
+    const timeString = now.toLocaleTimeString('en-US', options);
+    clockElement.textContent = timeString;
+  }
+
+  // Update immediately and then every second
+  updateClock();
+  setInterval(updateClock, 1000);
 }
