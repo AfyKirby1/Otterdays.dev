@@ -917,6 +917,106 @@ section {
   transform: translateY(-4px);
 }
 
+/* === Alias Timeline === */
+.alias-timeline {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+}
+
+.alias-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.alias-journey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.alias {
+  padding: 0.35rem 0.75rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  transition: var(--transition-fast);
+}
+
+.alias:hover {
+  border-color: var(--accent-1);
+  color: var(--text-primary);
+}
+
+.alias.current {
+  background: var(--gradient-primary);
+  border: none;
+  color: white;
+  font-weight: 600;
+  position: relative;
+  cursor: help;
+}
+
+.alias.current::after {
+  content: "Versatile. Smart. Calculated. Manifesting awesome days. 🦦";
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.75rem 1rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-family: var(--font-main);
+  white-space: nowrap;
+  color: var(--text-secondary);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-fast);
+  z-index: 10;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.alias.current:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.alias-arrow {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .alias-journey {
+    gap: 0.35rem;
+  }
+
+  .alias {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .alias-arrow {
+    font-size: 0.75rem;
+  }
+
+  .alias.current::after {
+    display: none;
+  }
+}
+
 /* === Responsive === */
 @media (max-width: 968px) {
   .hero {
